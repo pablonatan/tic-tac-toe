@@ -1,4 +1,18 @@
-# TicTacToe
+# Tic tac toe
+
+Tic tac toe in Angular 22, with signals, a service for the game state and Tailwind CSS.
+
+- **Step by step tutorial:** [Angular 22 Tutorial for React and Next.js Developers: Build Tic Tac Toe](https://www.pabloreisdev.com/blog/angular-tic-tac-toe-for-nextjs-developers)
+- **Play it:** [pablonatan.github.io/tic-tac-toe](https://pablonatan.github.io/tic-tac-toe/)
+
+## Deploy to GitHub Pages
+
+Every push to `master` builds the app and publishes it with GitHub Actions (`.github/workflows/deploy.yml`).
+To turn it on once: **Settings > Pages > Build and deployment > Source: GitHub Actions**.
+
+The build uses `--base-href /tic-tac-toe/`, because the site lives in the `/tic-tac-toe/` folder of `pablonatan.github.io`.
+
+---
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
 
