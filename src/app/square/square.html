@@ -1,0 +1,33 @@
+@let mark = value() ?? next();
+
+<button
+  type="button"
+  class="group block aspect-square w-full cursor-pointer rounded-[14%] bg-tile outline-offset-[-10px] outline-paint focus-visible:outline-4 disabled:cursor-default"
+  [disabled]="disabled()"
+  [attr.aria-label]="value() ?? 'Empty square'"
+  (click)="play.emit()"
+>
+  <svg
+    viewBox="0 0 100 100"
+    class="fill-none stroke-[13]"
+    aria-hidden="true"
+    [class.stroke-mark-x]="mark === 'X'"
+    [class.drop-shadow-glow-x]="value() === 'X'"
+    [class.stroke-mark-o]="mark === 'O'"
+    [class.drop-shadow-glow-o]="value() === 'O'"
+    [class.opacity-0]="!value()"
+    [class.group-enabled:group-hover:opacity-35]="!value()"
+  >
+    @if (mark === 'X') {
+      <path d="M24 24 76 76" pathLength="1" [class.animate-draw]="value()" />
+      <path
+        d="M76 24 24 76"
+        pathLength="1"
+        class="[animation-delay:160ms]"
+        [class.animate-draw]="value()"
+      />
+    } @else {
+      <circle cx="50" cy="50" r="27" pathLength="1" [class.animate-draw]="value()" />
+    }
+  </svg>
+</button>

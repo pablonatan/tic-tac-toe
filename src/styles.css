@@ -1,3 +1,41 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
+
+/* Neon on a dark board. Each name here becomes a Tailwind class:
+   --color-tile creates bg-tile, text-tile, border-tile... */
+@theme {
+  --color-ground: #020617;
+  --color-tile: #1e293b;
+  --color-paint: #f8fafc;
+  --color-mark-x: #fb2c36;
+  --color-mark-o: #00bcff;
+
+  --font-stencil: 'Saira Stencil One', Impact, sans-serif;
+
+  /* The neon glow: drop-shadow-glow-x, drop-shadow-glow-o, drop-shadow-glow, shadow-glow */
+  --drop-shadow-glow-x: 0 0 8px var(--color-mark-x);
+  --drop-shadow-glow-o: 0 0 8px var(--color-mark-o);
+  --drop-shadow-glow: 0 0 6px var(--color-paint);
+  --shadow-glow: 0 0 18px -4px var(--color-mark-x);
+
+  --animate-draw: draw 220ms ease-out backwards;
+
+  /* The shape needs pathLength="1", so 1 is always its full length */
+  @keyframes draw {
+    from {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}

@@ -1,0 +1,25 @@
+<div class="relative">
+  <div class="grid grid-cols-3 gap-3">
+    @for (cell of game.squares(); track $index) {
+      <app-square
+        [value]="cell"
+        [next]="game.currentPlayer()"
+        [disabled]="cell !== null || game.winner() !== null"
+        (play)="game.play($index)"
+      />
+    }
+  </div>
+
+  @if (strike(); as line) {
+    <svg viewBox="0 0 300 300" class="pointer-events-none absolute inset-0" aria-hidden="true">
+      <line
+        [attr.x1]="line.x1"
+        [attr.y1]="line.y1"
+        [attr.x2]="line.x2"
+        [attr.y2]="line.y2"
+        pathLength="1"
+        class="animate-draw stroke-paint stroke-[7] drop-shadow-glow [animation-delay:380ms]"
+      />
+    </svg>
+  }
+</div>
